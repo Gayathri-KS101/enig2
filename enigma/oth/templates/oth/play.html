@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% load staticfiles %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/play.css' %}">
+<link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h2>Level {{request.user.level|add:"1"}}</h2>
+<div class="row">
+  <ul class="nav nav-tabs">
+    <li class="active"><a href="#question" data-toggle="tab" aria-expanded="true">Question</a></li>
+    <li><a href="#clue" data-toggle="tab" aria-expanded="false">Clue</a></li>
+  </ul>
+
+  <div id="myTabContent" class="tab-content row qn-clue">
+    <div class="tab-pane fade active in" id="question">
+
+      <div class="col-md-4 qn">
+        {{ question.content|linebreaks }}
+      </div>
+      <div class="col-md-8">
+        <div id="myCarousel" class="carousel slide" data-ride="carousel">
+
+          <div class="carousel-inner" role="listbox">
+            <div class="item active">
+              <img
+              src="{{ question.image }}">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tab-pane fade" id="clue">
+      {{ question.clue|linebreaks }}
+    </div>
+  </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 col-md-offset-4 col-xl-4 col-xl-offset-4 answer">
+    <form action="/play/" method="post">
+      {% csrf_token %}
+      {{ form|crispy }}
+      <button class="btn btn-primary" type="submit">Submit</button>
+    </form>
+  </div>
+  </div>
+
+
+
+</div>
+<div class="container well">
+  <h3>  Stuck on a level? </H3>
+    Don't lose hope. Clues will be updated on regular intervals to make enigma fun.<br>
+  Check back later if you are stuck on a question and feel like murdering the guys running this.<br>
+</div>
+<div class="container well">
+<br>
+<h3>INVENTO 2020</H3> <br>
+  <p>INVENTO is the annual multifest of Govt Engineering College Palakkad. <br>It is a union of its subsets, Invento, the flagship technical extravaganza of GEC Palakkad and Saptha, an Arts Festival. With the underlying theme, 'From Stone Age to Future' being focused upon, INVENTO 2020 is envisaged to shift paradigms and traverse beyond the limits of impossible horizons. <br>ENIGMA 2020 is just a teaser of what's really coming 😉</p>
+  <br>
+  <button class="btn btn-primary">
+    <a class="ticket-btn btn-primary" href="https://www.invento2020.com/">
+      <i class="fa fa-home"></i> &nbsp; Know More
+    </a>
+  </button> &nbsp; &nbsp;
+  <!-- <button class="btn btn-primary">
+    <a class="ticket-btn btn-primary" href="https://www.townscript.com/e/excelsior-ieee-tech-event-gec-palakkad-220224">
+      <i class="fa fa-ticket"></i> &nbsp; Get Your Tickets
+    </a>
+  </button> -->
+
+</div>
+
+{% endblock content %}
